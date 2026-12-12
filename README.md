@@ -33,11 +33,11 @@ The [hackathon](https://hackathon.camdx.gov.kh/) provides a [read-only API](http
 6. **Review.** The provider's queue receives the application. Opening it marks it under review. Rechecks require the original grant; the reviewer sees a labelled saved copy of the results when a refresh is unavailable. The local decision and note appear in the student's timeline.
 7. **Trace.** **Applications** separates local submissions from historical sandbox records joined to the four MOEYS scholarship definitions. **Data log → View requests** shows access purpose, actor, consent reference, request paths and result codes. API responses may be cached for an hour; **My profile → Check again** invalidates the student's cached records.
 
-### API and offline operation
+### Live CamDX API
 
-- **API:** Set `CAMDX_TOKEN` to the team token in `.env.local`. The wiki's example token is restricted to its published requests. Never put a token in a browser variable or commit it.
-- **Offline:** Set `CAMDX_MODE=snapshot` or leave `CAMDX_TOKEN` empty and restart. Set `SESSION_SECRET` in either mode. With an API token, transport or API errors other than a missing record can also switch a lookup to the labelled offline dataset. Failed requests remain in the log.
-- `lib/sandbox.ts` projects the fields needed for five examples from the official [v1.0 JSON archive](https://sbh-wiki.tsc.gov.kh/datasets/camdx-dataset-v1.0-json.zip), schema 0.2, 2 December 2026. The SHA-256 is recorded there. Record IDs use the API format without `DEMO-`.
+- Every record lookup goes to the live CamDX sandbox API. There is no offline fallback: if CamDX doesn't answer, the page says so and offers **Try again**. Failed requests stay in the Data log.
+- Set `CAMDX_TOKEN` to the team token in `.env.local`. The wiki's example token is restricted to its published requests. Never put a token in a browser variable or commit it.
+- `lib/sandbox.ts` holds the sign-in accounts and, for the tests only, the fields for five examples from the official [v1.0 JSON archive](https://sbh-wiki.tsc.gov.kh/datasets/camdx-dataset-v1.0-json.zip), schema 0.2, 2 December 2026. The SHA-256 is recorded there. Record IDs use the API format without `DEMO-`.
 
 ## Hackathon walkthrough
 
@@ -62,7 +62,7 @@ The other demo students show the remaining outcomes: SENG Vanna passed BacII (me
 | Piece | File |
 |---|---|
 | CamDX client (the only code that holds the token; every call is written to the audit log) | `lib/camdx.ts` |
-| Official synthetic records for offline use | `lib/sandbox.ts` |
+| Demo accounts and test fixtures from the official dataset | `lib/sandbox.ts` |
 | Eligibility rules (pure, tested) | `lib/eligibility.ts` |
 | Programmes, providers, demo accounts | `lib/programmes.ts` |
 | Local bilingual search, ranking, straight-line distance | `components/explorer.tsx`, `lib/discovery.ts` |

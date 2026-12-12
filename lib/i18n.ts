@@ -106,7 +106,7 @@ const en = {
 
   // consent
   consentTitle: "ScholarLink is asking to check your records",
-  consentLead: "This demo uses fictional records from the CamDX hackathon API or its offline snapshot. You can see each lookup in the Data log. A reviewer can recheck your records until consent expires.",
+  consentLead: "This demo uses fictional records from the live CamDX hackathon API. You can see each lookup in the Data log. A reviewer can recheck your records until consent expires.",
   consentPurpose: "Purpose",
   consentPurposeValue: "Scholarship application",
   consentFields: "What may be checked",
@@ -396,7 +396,7 @@ const km: Dict = {
   reviewDemo: "ការចូលសាកល្បង · MOI មិនទាន់ផ្ទៀងផ្ទាត់",
 
   consentTitle: "ScholarLink សុំពិនិត្យកំណត់ត្រារបស់អ្នក",
-  consentLead: "ការសាកល្បងនេះប្រើទិន្នន័យប្រឌិតពី API នៃកម្មវិធី CamDX Hackathon ឬទិន្នន័យក្រៅបណ្ដាញ។ អ្នកអាចមើលការស្វែងរកក្នុងកំណត់ហេតុទិន្នន័យ។ អ្នកពិនិត្យអាចផ្ទៀងផ្ទាត់ឡើងវិញរហូតដល់ការយល់ព្រមផុតកំណត់។",
+  consentLead: "ការសាកល្បងនេះប្រើទិន្នន័យប្រឌិតពី API នៃកម្មវិធី CamDX Hackathon។ អ្នកអាចមើលការស្វែងរកក្នុងកំណត់ហេតុទិន្នន័យ។ អ្នកពិនិត្យអាចផ្ទៀងផ្ទាត់ឡើងវិញរហូតដល់ការយល់ព្រមផុតកំណត់។",
   consentPurpose: "គោលបំណង",
   consentPurposeValue: "ការដាក់ពាក្យអាហារូបករណ៍",
   consentFields: "អ្វីដែលអាចពិនិត្យបាន",

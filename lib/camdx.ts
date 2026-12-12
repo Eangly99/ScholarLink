@@ -4,7 +4,7 @@ import { hasConsent, logAudit } from "./db";
 import { evaluate } from "./eligibility";
 import { PROGRAMMES } from "./programmes";
 import type { Role } from "./session";
-import { services, SNAPSHOT_DATE, snapshotEvidence, snapshotHistory } from "./sandbox";
+import { SNAPSHOT_DATE } from "./sandbox";
 
 // Field names follow the sandbox OpenAPI schemas (https://sbh-api.tsc.gov.kh/openapi.json).
 export type Person = {
@@ -39,22 +39,10 @@ export class CamdxError extends Error {
 
 const BASE = process.env.CAMDX_BASE_URL ?? "https://sbh-api.tsc.gov.kh";
 const id = (s: string) => encodeURIComponent(s);
-const useApi = process.env.CAMDX_MODE !== "snapshot" && !!process.env.CAMDX_TOKEN && process.env.CAMDX_TOKEN !== "camdx_your_32_char_token_here";
-
-// The published snapshot and staging API represent the same release. Never mix them within an evidence check.
-async function exchange<T>(ctx: Ctx, read: () => Promise<T>, snapshot: () => T) {
+// Live CamDX only: a failed call throws, and the page shows its error state.
+async function exchange<T>(ctx: Ctx, read: () => Promise<T>) {
   if (ctx.subjectId && (!ctx.consentId || !hasConsent(ctx.consentId, ctx.subjectId))) throw new Error("Consent expired");
-  if (useApi) {
-    try {
-      return { data: await read(), origin: "api" as const };
-    } catch (error) {
-      if (!(error instanceof CamdxError) || error.status === 404) throw error;
-    }
-  }
-  const data = snapshot();
-  logAudit({ actorId: ctx.actorId, role: ctx.role, subjectId: ctx.subjectId ?? null,
-    path: `/snapshot/${ctx.purpose}`, purpose: ctx.purpose, consentId: ctx.consentId ?? null, status: 200 });
-  return { data, origin: "snapshot" as const };
+  return { data: await read(), origin: "api" as const };
 }
 
 async function get<T>(path: string, ctx: Ctx): Promise<T> {
@@ -108,8 +96,7 @@ async function getStudentEvidence(personId: string, ctx: Ctx) {
 const getScholarships = cache(async (actorId: string, role: Role) => {
   const ctx = { actorId, role, purpose: "PROGRAMME_LIST" };
   const { data, origin } = await exchange(ctx,
-    () => list<ServiceDefinition>("/moeys/open-api/v1/service-definitions?service_type=SCHOLARSHIP&limit=100", ctx),
-    () => services);
+    () => list<ServiceDefinition>("/moeys/open-api/v1/service-definitions?service_type=SCHOLARSHIP&limit=100", ctx));
   return { definitions: data.filter(d => d.service_type === "SCHOLARSHIP" && d.provider_id === "ORGANIZATION-0002"), origin };
 });
 
@@ -117,7 +104,7 @@ const getScholarships = cache(async (actorId: string, role: Role) => {
 export const loadEvidence = cache(async (personId: string, consentId: string, actorId: string, role: Role) => {
   const purpose = role === "OFFICER" ? "SCHOLARSHIP_REVIEW" : "SCHOLARSHIP_APPLICATION";
   const ctx = { actorId, role, purpose, consentId, subjectId: personId };
-  const { data, origin } = await exchange(ctx, () => getStudentEvidence(personId, ctx), () => snapshotEvidence(personId));
+  const { data, origin } = await exchange(ctx, () => getStudentEvidence(personId, ctx));
   const result = evaluate(data.person, data.education, data.coverages, data.verifications, { camDigiKey: true, today: SNAPSHOT_DATE });
   return { score: result.score, origin, checks: result.checks.map(c => ({ ...c, origin })) };
 });
@@ -134,7 +121,7 @@ export const loadProgrammes = cache(async (actorId: string, role: Role) => {
 export async function loadHistory(personId: string, consentId: string) {
   const ctx = { actorId: personId, role: "STUDENT" as const, purpose: "SCHOLARSHIP_HISTORY", consentId, subjectId: personId };
   const [{ data, origin }, { definitions }] = await Promise.all([
-    exchange(ctx, () => list<ServiceApplication>(`/moi/open-api/v1/people/${id(personId)}/service-applications?limit=100`, ctx), () => snapshotHistory(personId)),
+    exchange(ctx, () => list<ServiceApplication>(`/moi/open-api/v1/people/${id(personId)}/service-applications?limit=100`, ctx)),
     getScholarships(personId, "STUDENT"),
   ]);
   const entries = data.flatMap(a => {

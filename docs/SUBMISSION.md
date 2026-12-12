@@ -6,7 +6,7 @@ Final submission: Sunday 13 December 2026, 11:45–12:00. Pitching starts 13:00.
 
 | Required | Where | State |
 |---|---|---|
-| 01 Working prototype or reproducible demo | `npm run dev`, walkthrough below. Runs offline from the pinned snapshot if the API is down | Ready |
+| 01 Working prototype or reproducible demo | `npm run dev`, walkthrough below. Every lookup is a live CamDX sandbox call, so it needs internet access | Ready |
 | 02 Short deck (problem, users, solution, impact, demo results) | [ScholarLink pitch deck](https://claude.ai/artifact/Tqignr4HkXoNtf6wSRFaoy), 11 slides with speaker notes. Download as PPTX or PDF from the deck page | Ready: fill in the team name on the cover |
 | 03 Architecture or data-flow diagram | [`docs/ARCHITECTURE.md`](ARCHITECTURE.md). Paste the diagram into the deck | Ready |
 | 04 Repository with run instructions, dataset references, AI declaration | `README.md` + this file. **Nothing is committed to git yet** | Commit before submitting |
@@ -22,7 +22,7 @@ Final submission: Sunday 13 December 2026, 11:45–12:00. Pitching starts 13:00.
 | Privacy and security (7%) | Consent with purpose and expiry. Every lookup, including the reviewer's, appears in the student's Data log. | Consent screen, `/activity` |
 | Innovation (7%) | "Nothing to upload" filter: the student sees which scholarships ministry records alone can satisfy. | Explore, "No uploads" filter |
 | Design and UX (7%) | Phone-first, Khmer/English toggle, status always shown with an icon and text, never colour alone. | Language switch, mobile view |
-| Technical implementation (13%) | Live sandbox calls, offline fallback, signed sessions, 20 passing tests, byte-level upload checks. | `npm test`, `lib/camdx.ts` |
+| Technical implementation (13%) | Live sandbox calls only, signed sessions, 22 passing tests, byte-level upload checks. | `npm test`, `lib/camdx.ts` |
 | Feasibility (8%) | Uses only APIs that already exist in the sandbox. The only mocked piece is CamDigiKey sign-in. | ARCHITECTURE.md "Integration points" |
 | Scalability (7%) | Stateless server, the CamDX token stays server-side, responses cached per person, SQLite swaps for Postgres. | ARCHITECTURE.md "Moving from demo to pilot" |
 | Demo clarity (10%) | Follow the script below. Rehearse it twice against the clock. | |
@@ -45,7 +45,7 @@ Backup if time allows: **NOU Vanna** (did not pass BacII) shows that the merit p
 ## Likely questions
 
 - **What's real and what's mocked?** CamDX calls and data are real (sandbox). CamDigiKey sign-in is a mock in the documented AuthAssertion shape. Awards at universities are fictional.
-- **What if CamDX is down?** It falls back to the published v1.0 dataset, pinned by SHA-256, and logs the fallback the same way.
+- **What if CamDX is down?** The page says the records service didn’t answer and offers Try again. We never show stale or copied data as if it were live, and the failed call still appears in the Data log.
 - **Why should a reviewer trust it?** Every fact links to the owner's record ID. The score only advises. The reviewer decides.
 - **What do you store?** Check results, record IDs and the score, plus files the student chose to attach. Not copies of ministry records.
 - **How does it scale?** Server-side token, per-person caching, stateless pages. Swap SQLite for Postgres.
@@ -55,7 +55,7 @@ Backup if time allows: **NOU Vanna** (did not pass BacII) shows that the merit p
 ## Before the pitch
 
 1. Stop the dev server, delete `data/scholarlink.db*` (local demo data only, recreated on start) so the Data log is clean, then start again.
-2. Check `.env.local` has a working `CAMDX_TOKEN`. To rehearse the offline fallback, set `CAMDX_MODE=snapshot`.
+2. Check `.env.local` has a working `CAMDX_TOKEN` and the laptop is online (venue Wi-Fi plus a phone hotspot as backup). Every lookup is a live CamDX call.
 3. Run `npm test` and `npx tsc --noEmit`.
 4. Sign in once as each demo account to warm the cache.
 5. Have a phone-width browser window ready (DevTools device mode or a real phone on the same Wi-Fi).

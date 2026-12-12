@@ -31,7 +31,6 @@ flowchart LR
   end
 
   CDK[CamDigiKey<br/>simulated AuthAssertion]
-  SNAP[(Offline snapshot<br/>camdx-dataset-v1.0<br/>SHA-256 pinned)]
   REV[Reviewer<br/>MOEYS or university]
 
   S2 --> CDK --> AUTH
@@ -39,7 +38,6 @@ flowchart LR
   AUTH --> CX
   CON -- consent checked before every lookup --> CX
   CX -- Bearer token, read-only --> MOI & MOEYS & MOP & MOSVY
-  CX -. API down or no token .-> SNAP
   CX --> EL --> S4 --> APP
   CX -- every call --> AUD
   APP --> REV
@@ -53,7 +51,7 @@ flowchart LR
 | Integration | Status in the demo | Where |
 |---|---|---|
 | CamDX sandbox REST API (MOI, MOEYS, coverage endpoints) | **Real** calls with a sandbox token, 4.5 s timeout | `lib/camdx.ts` |
-| CamDX published dataset v1.0 (offline fallback) | **Real data**, pinned by SHA-256. Used when the API fails or no token is set (`CAMDX_MODE=snapshot`) | `lib/sandbox.ts` |
+| CamDX published dataset v1.0 | Test fixtures only, pinned by SHA-256. The app never falls back to it | `lib/sandbox.ts`, `lib/sandbox.test.ts` |
 | CamDigiKey sign-in (AuthAssertion) | **Simulated**: account picker in the documented shape. Replace `signInStudent` / `signInOfficer` with an OIDC callback | `app/auth/camdigikey`, `app/actions.ts` |
 | Consent (Consent object: purpose, scope, expiry) | **Implemented locally**. Every lookup about a person checks for unexpired consent | `lib/db.ts` `consents`, `lib/camdx.ts` `exchange()` |
 | Audit (AuditEntry: actor, role, subject, purpose, consent, status) | **Implemented locally**. Every CamDX call and every document view is logged and shown to the student | `lib/db.ts` `audit_log`, `/activity` |

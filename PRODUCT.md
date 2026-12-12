@@ -20,7 +20,7 @@ ScholarLink keeps the results and IDs of ministry checks, not copies of ministry
 ## Operating Context
 - Data comes from the CamDX Hackathon sandbox API (read-only, fictional, frozen at 2026-12-02). Docs: https://sbh-api.tsc.gov.kh/openapi.json and https://sbh-wiki.tsc.gov.kh/.
 - CamDigiKey sign-in and consent are mocked in the shapes the wiki documents (AuthAssertion, Consent, AuditEntry). The real service is not in the sandbox.
-- The five demo profiles come from the public v1.0 dataset. Record checks identify the sandbox API or the offline snapshot and expose source record IDs. Simulated login is labelled separately from MOI verification and earns no score.
+- The five demo profiles come from the public v1.0 dataset. Record checks come from the live sandbox API and expose source record IDs. Simulated login is labelled separately from MOI verification and earns no score.
 - Consent is bound to a person and session expiry. Reviewers use saved results if consent has expired. Historical MOEYS service applications are read-only and separate from the local application timeline.
 - The demo catalogue pairs two MOEYS sandbox services and six local awards with six real Cambodian campuses. The awards, requirements and university affiliations are fictional.
 
