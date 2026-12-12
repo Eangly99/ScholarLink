@@ -91,15 +91,15 @@ export function EvidenceRow({ c, t, lang, tag, after }: { c: CheckT; t: T; lang:
 
 export const card = "overflow-hidden rounded-[var(--radius-card)] border border-line bg-white shadow-[var(--shadow-card)]";
 
-export function SourceLabel({ origin, lang, t }: { origin: "api" | "snapshot"; lang: Lang; t: T }) {
-  return <span className="text-[13px] font-medium text-lagoon">{t(origin === "api" ? "sandboxApi" : "sandboxSnapshot")} · {formatDate(SNAPSHOT_DATE, lang)}</span>;
+export function SourceLabel({ lang, t }: { lang: Lang; t: T }) {
+  return <span className="text-[13px] font-medium text-lagoon">{t("sandboxApi")} · {formatDate(SNAPSHOT_DATE, lang)}</span>;
 }
 
 /** Hairlines come from the 1px gaps over a Line ground, so the same list reflows into columns cleanly. */
 export function Ledger({ checks, t, lang, tags, after, cols = false }: { checks: CheckT[]; t: T; lang: Lang; tags?: (c: CheckT) => ReactNode; after?: (c: CheckT) => ReactNode; cols?: boolean }) {
   return (
     <>
-      {checks[0]?.origin && <p className="mb-2"><SourceLabel origin={checks[0].origin} lang={lang} t={t} /></p>}
+      {checks[0]?.origin && <p className="mb-2"><SourceLabel lang={lang} t={t} /></p>}
       <ul className={`grid gap-px overflow-hidden rounded-[var(--radius-card)] border border-line bg-line shadow-[var(--shadow-card)] ${cols && checks.length % 2 === 0 ? "md:grid-cols-2" : ""}`}>
         {checks.map((c) => (
           <EvidenceRow key={c.key} c={c} t={t} lang={lang} tag={tags?.(c)} after={after?.(c)} />

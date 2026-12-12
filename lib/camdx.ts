@@ -47,7 +47,8 @@ async function exchange<T>(ctx: Ctx, read: () => Promise<T>) {
 
 async function get<T>(path: string, ctx: Ctx): Promise<T> {
   const token = process.env.CAMDX_TOKEN;
-  if (!token) throw new Error("CAMDX_TOKEN is not set");
+  // The .env.example placeholder would only get a 401, which the page would show as "service down".
+  if (!token || token === "camdx_your_32_char_token_here") throw new Error("CAMDX_TOKEN is not set: add your team token to .env.local (see README)");
   let status = 0;
   try {
     const res = await fetch(BASE + path, {

@@ -9,11 +9,13 @@ A student signs in with CamDigiKey and grants consent. ScholarLink then pulls th
 Needs Node 24 or newer (uses the built-in `node:sqlite`).
 
 ```powershell
-copy .env.example .env.local   # then fill in CAMDX_TOKEN and SESSION_SECRET
+copy .env.example .env.local   # then fill in CAMDX_TOKEN and SESSION_SECRET (required)
 npm install
 npm run dev                    # http://localhost:3000
 npm test                       # sandbox joins, eligibility, files, search and session tests
 ```
+
+A CamDX team token is required: every record lookup is a live sandbox call, and without a token the record pages show an error.
 
 Generate a session secret with:
 

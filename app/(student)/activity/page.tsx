@@ -9,7 +9,6 @@ export const metadata: Metadata = { title: "Data log" };
 
 // The record owner a request went to, read from the sandbox route: /moi/... → MOI.
 function owner(path: string) {
-  if (path.startsWith("/snapshot/")) return "CamDX · v1.0";
   if (path.startsWith("/ScholarLink/") || path.startsWith("proof:")) return "ScholarLink";
   return RECORD[path.split("?")[0].split("/").pop() ?? ""] ?? (path.split("/")[1] ?? "").toUpperCase();
 }
@@ -55,7 +54,7 @@ export default async function ActivityPage() {
                     <ul className="divide-y divide-line rounded-xl bg-mist px-3">
                       {r.requests.map((request, index) => (
                         <li key={index} className="flex items-start justify-between gap-2 py-2">
-                          <span className="min-w-0 break-all">{request.path.startsWith("/snapshot/") ? t("sandboxSnapshot") : request.path}</span>
+                          <span className="min-w-0 break-all">{request.path}</span>
                           <span className={`tabular ${request.status_code < 200 || request.status_code >= 300 ? "text-coral-ink" : "text-mint-ink"}`}>{request.status_code}</span>
                         </li>
                       ))}

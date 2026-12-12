@@ -98,7 +98,7 @@ function Readiness({ ev, programmes, t, lang }: { ev: Awaited<ReturnType<typeof 
       </ul>
       <details className="mt-3">
         <summary className="py-3 text-sm font-semibold text-lagoon">
-          {t("howChecked")} <span className="ml-2 inline-block in-open:hidden"><SourceLabel origin={ev.origin} t={t} lang={lang} /></span>
+          {t("howChecked")} <span className="ml-2 inline-block in-open:hidden"><SourceLabel t={t} lang={lang} /></span>
         </summary>
         <p className="mb-3 max-w-[68ch] text-[15px]">{t("exchangeExplanation")}</p>
         <Ledger checks={ev.checks} t={t} lang={lang} cols />

@@ -8,7 +8,7 @@ export type Check = {
   source: "MOI" | "CamDigiKey" | "MOEYS" | "MOP" | "MOSVY" | "MOP · MOSVY";
   points: number;
   recordId?: string;
-  origin?: "api" | "snapshot";
+  origin?: "api";
   detail: Record<string, string | number>;
 };
 export type Evaluation = { checks: Check[]; score: number };

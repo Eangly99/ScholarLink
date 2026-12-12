@@ -47,7 +47,7 @@ async function History({ personId, consentId, t, lang }: { personId: string; con
   if (!history.entries.length) return <p className="text-muted">{t("historyEmpty")}</p>;
   return (
     <>
-      <SourceLabel origin={history.origin} lang={lang} t={t} />
+      <SourceLabel lang={lang} t={t} />
       <ul className={`mt-2 divide-y divide-line ${card}`}>
         {history.entries.map(entry => (
           <li key={entry.id} className="flex flex-wrap items-center justify-between gap-3 p-5">
