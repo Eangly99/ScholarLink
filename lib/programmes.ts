@@ -131,7 +131,7 @@ export const PROGRAMMES: Programme[] = [
 ];
 
 // Keep the original names and reviewer access for applications already in SQLite.
-const archived: Omit<Programme, "campus" | "documents">[] = [
+const archived: (Omit<Programme, "campus" | "documents"> & { campus?: never })[] = [
   {
     id: "LISTED-SSU-BRIGHT", providerId: "ORGANIZATION-0051", kind: "PRIVATE", source: "LISTED",
     image: "/students.webp",

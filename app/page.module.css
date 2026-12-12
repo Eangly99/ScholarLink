@@ -80,7 +80,6 @@
 }
 .detail summary { gap: 24px; padding-block: 20px; list-style: none; }
 .detail summary::-webkit-details-marker { display: none; }
-.detail img { width: 128px; height: 84px; border-radius: 12px; object-fit: cover; }
 .plus {
   width: 40px;
   height: 40px;
@@ -218,6 +217,5 @@
   .stroke { width: 185%; left: -45%; top: auto; height: 460px; }
   .phone { right: 50%; transform: translateX(50%) rotate(5deg); width: 208px; bottom: 36px; }
   .detail summary { gap: 12px; }
-  .detail img { width: 20vw; height: 20vw; }
   .plus { height: 32px; width: 32px; }
 }

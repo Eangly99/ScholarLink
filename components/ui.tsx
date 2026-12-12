@@ -123,18 +123,25 @@ export function Avatar({ photo, name, size = 40 }: { photo: string | null; name:
   );
 }
 
-/** Institution crest: an authored monogram tile until the institution supplies its own logo. */
+/** Keep the transparent gold RUPP seal legible on a dark ground. */
 export function Crest({ id, size = 44 }: { id: string; size?: number }) {
   const p = PROVIDERS[id];
   if (!p) return null;
   const logo = logoFor(id);
+  if (logo) {
+    return (
+      <span aria-hidden className={`relative inline-block shrink-0 ${id === "RUPP" ? "rounded-[24%] bg-[#802537]" : "bg-white rounded-full"}`} style={{ width: size, height: size }}>
+        <Image src={logo} alt="" fill sizes={`${size}px`} unoptimized className={`object-contain ${id === "RUPP" ? "p-[7%]" : ""}`} />
+      </span>
+    );
+  }
   return (
     <span
       aria-hidden
-      className={`relative grid shrink-0 place-items-center overflow-hidden rounded-[28%] font-extrabold tracking-[-0.03em] text-white ${logo ? "border border-line bg-white" : "shadow-[inset_0_0_0_1px_rgb(255_255_255/0.16),0_1px_2px_rgb(13_33_54/0.16)]"}`}
-      style={{ width: size, height: size, background: logo ? undefined : p.hue, fontSize: Math.round(size * (p.mono.length > 2 ? 0.3 : 0.38)) }}
+      className="grid shrink-0 place-items-center rounded-[28%] font-bold tracking-[-0.03em] text-white"
+      style={{ width: size, height: size, background: p.hue, fontSize: Math.round(size * (p.mono.length > 2 ? 0.3 : 0.38)) }}
     >
-      {logo ? <Image src={logo} alt="" fill sizes={`${size}px`} unoptimized={logo.endsWith(".svg")} className="object-contain p-[12%]" /> : p.mono}
+      {p.mono}
     </span>
   );
 }

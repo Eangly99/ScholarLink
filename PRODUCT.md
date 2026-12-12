@@ -32,8 +32,7 @@ ScholarLink keeps the results and IDs of ministry checks, not copies of ministry
 - Out of scope for now: MEF open data, notifications, real CamDigiKey OIDC.
 
 ## Brand Commitments
-- Name: ScholarLink. It has its own identity, not a ministry look. No official seals or logos, and no page should pass as a real government site.
-- The user will provide a logo in the project assets. Until it arrives, use a wordmark.
+- Name: ScholarLink. Use the supplied ScholarLink mark for the product and university logos to identify campuses. Keep the demo labels visible. No page should pass as a real government site.
 - Voice: warm and plain. Short sentences, second person, reassuring ("We found your BacII result. Nothing to upload.").
 
 ## Evidence on Hand

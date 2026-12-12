@@ -4,7 +4,7 @@ import type { ReactNode } from "react";
 import type { Application } from "@/lib/db";
 import { eligibleFor, meets, type Check as CheckT } from "@/lib/eligibility";
 import { formatDate, num, type Lang, type T } from "@/lib/i18n";
-import { CAMPUSES, PROVIDERS, type Programme } from "@/lib/programmes";
+import { CAMPUSES, PROVIDERS, type Programme, type getProgramme } from "@/lib/programmes";
 import { Arrow, Check, Dash, Paperclip, Pin } from "./icons";
 import { CampusDistance, Explorer } from "./explorer";
 import { card, Crest, Pill, StatusPill } from "./ui";
@@ -70,11 +70,16 @@ export function ProgrammeCard({ p, checks, app, t, lang }: { p: Programme; check
         </span>
       </div>
       <div className="flex flex-1 flex-col px-5 pb-5 sm:px-6">
-        <h3 className="mt-4 text-[21px] leading-tight font-semibold tracking-[-0.025em]">
-          <Link href={href} prefetch={false} className="after:absolute after:inset-0 focus-visible:outline-none group-hover:underline">{p.title[lang]}</Link>
-        </h3>
-        <CampusLine p={p} lang={lang} />
-        <p className="mt-1 text-[13px] text-muted">{p.kind === "PUBLIC" ? t("kindPublic") : t("kindPrivate")} · {t("demo")}{p.source === "CAMDX" && " · MOEYS"}</p>
+        <div className="mt-4 flex items-start gap-3">
+          <Crest id={p.campus} size={44} />
+          <div className="min-w-0">
+            <h3 className="text-[21px] leading-tight font-semibold tracking-[-0.025em]">
+              <Link href={href} prefetch={false} className="after:absolute after:inset-0 focus-visible:outline-none group-hover:underline">{p.title[lang]}</Link>
+            </h3>
+            <CampusLine p={p} lang={lang} />
+            <p className="mt-1 text-[13px] text-muted">{p.kind === "PUBLIC" ? t("kindPublic") : t("kindPrivate")} · {t("demo")}{p.source === "CAMDX" && " · MOEYS"}</p>
+          </div>
+        </div>
         <p className="mt-4 font-semibold">{p.award[lang]}</p>
         <div className="mb-5">
           <p className="mt-1 text-[15px] leading-relaxed text-muted">{p.who[lang]}</p>
@@ -105,15 +110,15 @@ export function ProgrammeCard({ p, checks, app, t, lang }: { p: Programme; check
   );
 }
 
-export function ApplicationRow({ a, p, t, lang }: { a: Application; p?: Pick<Programme, "providerId" | "title">; t: T; lang: Lang }) {
+export function ApplicationRow({ a, p, t, lang }: { a: Application; p?: ReturnType<typeof getProgramme>; t: T; lang: Lang }) {
   return (
     <li className="relative flex flex-wrap items-center gap-x-4 gap-y-2 bg-white px-5 py-4 transition-colors hover:bg-mist/50 sm:px-6">
-      {p && <Crest id={p.providerId} size={40} />}
+      {p && <Crest id={p.campus ?? p.providerId} size={40} />}
       <div className="min-w-0 flex-1">
         <Link href={`/applications/${a.id}`} className="font-semibold text-ink after:absolute after:inset-0 focus-visible:outline-none focus-visible:after:outline-2 focus-visible:after:-outline-offset-2 focus-visible:after:outline-lagoon">
           {p?.title[lang] ?? a.service_id}
         </Link>
-        <p className="tabular text-sm text-muted">{t("submittedOn", { date: formatDate(a.created_at, lang) })}</p>
+        <p className="tabular text-sm text-muted">{p?.campus && `${p.campus} · `}{t("submittedOn", { date: formatDate(a.created_at, lang) })}</p>
       </div>
       <StatusPill status={a.status} t={t} />
     </li>

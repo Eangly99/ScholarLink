@@ -84,7 +84,18 @@ The other demo students show the remaining outcomes: SENG Vanna passed BacII (me
 - The CSP allows inline scripts, which Next.js needs for hydration. Move to nonces before production.
 
 ## Institution logos
-Drop a logo at `public/logos/<organisation id>.png` (or `.svg`, `.webp`, `.jpg`), for example `public/logos/ORGANIZATION-0051.png`. It replaces that institution's monogram crest everywhere straight away, with no restart. The ids are in `lib/programmes.ts` (`PROVIDERS`).
+`public/logos/` contains local WebP copies of the six university marks. The campus ID identifies the university even when MOEYS reviews the application. The logos identify campuses only; the scholarship offers are fictional.
+
+| Campus | Image source |
+|---|---|
+| RUPP | [Royal University of Phnom Penh](https://www.rupp.edu.kh/logo.png) |
+| ITC | [Institute of Technology of Cambodia](https://itc.edu.kh/wp-content/uploads/2026/11/logoitc.png) |
+| AUPP | [American University of Phnom Penh seal, via Wikipedia](https://en.wikipedia.org/wiki/File:AUPP_Logo.png) |
+| NUBB | [National University of Battambang emblem, via XuanXiao](https://img.xuanxiao.org/images/institutions/42701/icon.webp) |
+| PIU | [Paragon International University](https://www.paragoniu.edu.kh/wp-content/uploads/2020/04/cropped-favicon-white-round-192x192.png) |
+| SRU | [Svay Rieng University](https://sru.edu.kh/apple-touch-icon.png) |
+
+For new institutions, use `public/logos/<provider id>.(svg|png|webp|jpg)` with the ID from `lib/programmes.ts`. Missing assets fall back to initials.
 
 ## Profile photos and proof uploads
 Students add a photo and, for a record the ministries don't have, upload proof (photo or PDF) from **My profile** (avatar menu, top right). Files are checked by their bytes (PNG, JPEG, WebP, PDF only; 2 MB photos, 5 MB proofs), stored under `data/uploads/` with random names (gitignored with `data/`), and served from `/files/<slot>` only to the student and to reviewers at an institution they applied to.

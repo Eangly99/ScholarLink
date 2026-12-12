@@ -3,7 +3,7 @@ import Link from "next/link";
 import { Arrow, Cap, Check, Eye, Home, Id, List, School, Shield } from "@/components/icons";
 import { LangToggle } from "@/components/shell";
 import { CampusLine, Catalogue, DocumentList } from "@/components/programmes";
-import { btn, Logo } from "@/components/ui";
+import { btn, Crest, Logo } from "@/components/ui";
 import { formatDate, getT, num, type Lang, type T } from "@/lib/i18n";
 import { PROGRAMMES, PROVIDERS } from "@/lib/programmes";
 import { getSession } from "@/lib/session";
@@ -126,15 +126,15 @@ export default async function Landing({ searchParams }: PageProps<"/">) {
                 <li key={p.id}>
                   <details className={styles.detail}>
                     <summary>
-                      <Image src={p.image} alt="" width={128} height={84} unoptimized />
-                      <span className="flex-1">
+                      <Crest id={p.campus} size={56} />
+                      <span className="min-w-0 flex-1">
                         <span className="block text-lg leading-snug font-semibold tracking-[-0.02em] sm:text-xl">{p.title[lang]}</span>
                         <CampusLine p={p} lang={lang} />
                       </span>
                       <span className="text-sm text-muted max-md:hidden">{t("closes", { date: formatDate(p.closes, lang) })}</span>
                       <span aria-hidden className={styles.plus} />
                     </summary>
-                    <div className="pb-6 md:pl-[152px]">
+                    <div className="pb-6 md:pl-20">
                       <p className="font-semibold">{p.award[lang]}</p>
                       <p className="mt-2 max-w-[58ch]">{p.who[lang]}</p>
                       <DocumentList p={p} t={t} />

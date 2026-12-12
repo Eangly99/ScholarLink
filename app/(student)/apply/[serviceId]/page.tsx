@@ -44,10 +44,15 @@ export default async function ApplyPage({ params, searchParams }: PageProps<"/ap
             <Back width={18} height={18} />
             {t("back")}
           </Link>
-          <h1 className="mt-2 text-[28px] leading-[1.15] font-semibold tracking-[-0.03em] sm:text-4xl">{p.title[lang]}</h1>
-          <CampusLine p={p} lang={lang} />
+          <div className="mt-2 flex items-start gap-4 sm:items-center">
+            <Crest id={p.campus} size={56} />
+            <div className="min-w-0">
+              <h1 className="text-[28px] leading-[1.15] font-semibold tracking-[-0.03em] sm:text-4xl">{p.title[lang]}</h1>
+              <CampusLine p={p} lang={lang} />
+            </div>
+          </div>
           <Link href={`/institutions/${p.providerId}`} className="group mt-4 inline-flex min-h-11 items-center gap-3 rounded-xl pr-2 text-muted hover:text-ink">
-            <Crest id={p.providerId} size={32} />
+            {p.providerId !== p.campus && <Crest id={p.providerId} size={32} />}
             <span className="underline decoration-line-strong underline-offset-4 group-hover:decoration-ink">{t("applyBy", { provider })} · {t("demo")}</span>
           </Link>
           <dl className="mt-5 flex flex-wrap gap-x-12 gap-y-3 rounded-2xl bg-lagoon-tint p-5 sm:px-6">

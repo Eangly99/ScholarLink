@@ -5,7 +5,7 @@ import { Back, Check } from "@/components/icons";
 import { StudentShell } from "@/components/shell";
 import { Timeline } from "@/components/timeline";
 import { SubmittedDocuments } from "@/components/documents";
-import { btn, Ledger, StatusPill } from "@/components/ui";
+import { btn, Crest, Ledger, StatusPill } from "@/components/ui";
 import { getApplication } from "@/lib/db";
 import { getT } from "@/lib/i18n";
 import { getProgramme, PROVIDERS } from "@/lib/programmes";
@@ -34,8 +34,13 @@ export default async function ApplicationPage({ params, searchParams }: PageProp
             <Back width={18} height={18} />
             {t("navApplications")}
           </Link>
-          <h1 className="mt-2 text-[28px] leading-[1.15] font-semibold tracking-[-0.03em] sm:text-4xl">{p?.title[lang] ?? a.service_id}</h1>
-          <p className="mt-1.5 text-muted">{provider}</p>
+          <div className="mt-2 flex items-start gap-4 sm:items-center">
+            <Crest id={p?.campus ?? a.provider_id} size={56} />
+            <div className="min-w-0">
+              <h1 className="text-[28px] leading-[1.15] font-semibold tracking-[-0.03em] sm:text-4xl">{p?.title[lang] ?? a.service_id}</h1>
+              <p className="mt-1.5 text-muted">{p?.campus && `${p.campus} · `}{provider}</p>
+            </div>
+          </div>
           <div className="mt-4"><StatusPill status={a.status} t={t} /></div>
         </>
       }
