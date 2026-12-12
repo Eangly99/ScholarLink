@@ -1,0 +1,108 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-12T15:21:01.054Z",
+  "title": "Design System: ScholarLink",
+  "extensions": {
+    "colorMeta": {
+      "ink": { "role": "primary", "displayName": "Charcoal", "canonical": "#1d2024", "tonalRamp": ["#0c0e11","#1d2024","#373a41","#535860","#737981","#979ca3","#c1c4c9","#eff0f2"] },
+      "muted": { "role": "neutral", "displayName": "Slate", "canonical": "#595e66", "tonalRamp": ["#101217","#22252b","#383d45","#595e66","#757b84","#9a9fa7","#c1c6cc","#eef0f3"] },
+      "mist": { "role": "neutral", "displayName": "Mist", "canonical": "#f7f8f8", "tonalRamp": ["#101213","#212526","#3d4142","#5d6162","#7b8081","#a0a5a6","#c9cccc","#f7f8f8"] },
+      "line": { "role": "neutral", "displayName": "Row divider", "canonical": "#dfe1e4", "tonalRamp": ["#101215","#24262a","#3c4046","#5a5e64","#797d85","#a0a4ab","#c3c7ce","#dfe1e4"] },
+      "line-strong": { "role": "neutral", "displayName": "Control outline", "canonical": "#969ba4", "tonalRamp": ["#101216","#22252b","#383c43","#525860","#747a84","#969ba4","#bfc5ce","#eef0f3"] },
+      "disabled": { "role": "neutral", "displayName": "Unavailable", "canonical": "#727681", "tonalRamp": ["#101116","#22242b","#393c46","#545965","#727681","#979ca9","#c0c4ce","#eef0f5"] },
+      "surface": { "role": "neutral", "displayName": "White", "canonical": "#ffffff", "tonalRamp": ["#111111","#242424","#404040","#5c5c5c","#808080","#a1a1a1","#cdcdcd","#ffffff"] },
+      "lagoon": { "role": "primary", "displayName": "Violet ink", "canonical": "#494674", "tonalRamp": ["#131122","#292640","#494674","#615f90","#807eac","#a3a1c9","#c6c6e6","#eeeeff"] },
+      "lagoon-deep": { "role": "primary", "displayName": "Deep violet", "canonical": "#191829", "tonalRamp": ["#0e0d18","#191829","#38354c","#55516c","#726f8f","#9795b0","#c2bed6","#efeef6"] },
+      "lagoon-tint": { "role": "primary", "displayName": "Lavender", "canonical": "#e3e4fa", "tonalRamp": ["#121324","#282947","#41436d","#5a5e92","#7c80b1","#a1a4cf","#c2c5e9","#e3e4fa"] },
+      "mint": { "role": "secondary", "displayName": "Verified", "canonical": "#2bb596", "tonalRamp": ["#041e19","#073d32","#0a5b49","#10775f","#159777","#2bb596","#8bdbc5","#e2f6f0"] },
+      "mint-ink": { "role": "secondary", "displayName": "Mint ink", "canonical": "#0b6b55", "tonalRamp": ["#041e19","#073d32","#0a5343","#0b6b55","#159777","#2bb596","#8bdbc5","#e2f6f0"] },
+      "mint-tint": { "role": "secondary", "displayName": "Mint tint", "canonical": "#e2f6f0", "tonalRamp": ["#091c18","#163b32","#275b4d","#427668","#679b8b","#8ebcae","#b7dbd0","#e2f6f0"] },
+      "amber": { "role": "secondary", "displayName": "Pending", "canonical": "#c98a12", "tonalRamp": ["#211500","#432c02","#664100","#8a5a00","#a5710d","#c98a12","#f0cc7b","#fdf3dc"] },
+      "amber-ink": { "role": "secondary", "displayName": "Amber ink", "canonical": "#8a5a00", "tonalRamp": ["#211500","#432c02","#664100","#8a5a00","#a5710d","#c98a12","#f0cc7b","#fdf3dc"] },
+      "amber-tint": { "role": "secondary", "displayName": "Amber tint", "canonical": "#fdf3dc", "tonalRamp": ["#201606","#3f3019","#664c23","#856632","#a58449","#c69f5f","#eac789","#fdf3dc"] },
+      "coral": { "role": "secondary", "displayName": "Rejected", "canonical": "#d4524e", "tonalRamp": ["#2b0c0c","#501514","#792321","#a8322f","#d4524e","#ee837d","#f8b7b3","#fbe7e6"] },
+      "coral-ink": { "role": "secondary", "displayName": "Coral ink", "canonical": "#a8322f", "tonalRamp": ["#2b0c0c","#501514","#792321","#a8322f","#d4524e","#ee837d","#f8b7b3","#fbe7e6"] },
+      "coral-tint": { "role": "secondary", "displayName": "Coral tint", "canonical": "#fbe7e6", "tonalRamp": ["#260e0e","#45201e","#6e3532","#914845","#b6625e","#db8b87","#efbcb8","#fbe7e6"] }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Public headline", "purpose": "Fluid Latin headline up to 96px. Pair with a 400 italic line. Use upright Khmer." },
+      "headline": { "displayName": "Page heading", "purpose": "28–36px for detail screens, 30–42px on the dashboard and queue." },
+      "section": { "displayName": "Section heading", "purpose": "23–26px above a student collection." },
+      "title": { "displayName": "Programme title", "purpose": "Names a scholarship in the grid." },
+      "body": { "displayName": "Body", "purpose": "15–17px descriptions." },
+      "body-khmer": { "displayName": "Khmer", "purpose": "Kantumruy Pro with 1.75 leading." },
+      "label": { "displayName": "Label", "purpose": "Eligibility and application status." },
+      "button": { "displayName": "Button", "purpose": "Medium weight text for primary and secondary actions." }
+    },
+    "shadows": [
+      { "name": "card", "value": "0 2px 4px rgb(29 32 36 / 0.025)", "purpose": "Primary lists." },
+      { "name": "lift", "value": "0 12px 32px -10px rgb(29 32 36 / 0.18)", "purpose": "Account menu, mobile navigation and institution hover." }
+    ],
+    "motion": [
+      { "name": "arrive", "value": "420ms cubic-bezier(0.16,1,0.3,1)", "purpose": "Evidence rows settle from 60% opacity and a 4px offset." },
+      { "name": "popover", "value": "160ms cubic-bezier(0.16,1,0.3,1)", "purpose": "Account popover." },
+      { "name": "reduced-motion", "value": "1ms", "purpose": "Minimise movement when requested." }
+    ],
+    "breakpoints": [
+      { "name": "sm", "value": "640px" },
+      { "name": "md", "value": "768px" },
+      { "name": "lg", "value": "1024px" },
+      { "name": "xl", "value": "1280px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary action", "kind": "button", "refersTo": "button-primary",
+      "description": "Primary action on a form.",
+      "html": "<button class='ds-primary'>Send application</button>",
+      "css": ".ds-primary{background:var(--color-ink,#1d2024);color:white;min-height:44px;border:0;border-radius:9999px;padding:8px 20px;font:500 15px var(--font-sans,'Instrument Sans',sans-serif);cursor:pointer;transition:background .15s}.ds-primary:hover{background:var(--color-lagoon,#494674)}.ds-primary:focus-visible{outline:2px solid var(--color-lagoon,#494674);outline-offset:2px}.ds-primary:active{transform:translateY(1px)}.ds-primary:disabled{background:var(--color-disabled,#727681);cursor:not-allowed}"
+    },
+    {
+      "name": "Secondary action", "kind": "button", "refersTo": "button-secondary",
+      "description": "Alternative to the primary action.",
+      "html": "<button class='ds-secondary'>Not now</button>",
+      "css": ".ds-secondary{background:white;color:var(--color-ink,#1d2024);min-height:44px;border:1px solid var(--color-line-strong,#969ba4);border-radius:9999px;padding:8px 20px;font:500 15px var(--font-sans,'Instrument Sans',sans-serif);cursor:pointer}.ds-secondary:hover{background:var(--color-mist,#f7f8f8);border-color:currentColor}.ds-secondary:focus-visible{outline:2px solid var(--color-lagoon,#494674);outline-offset:2px}.ds-secondary:active{transform:translateY(1px)}"
+    },
+    {
+      "name": "Quiet action", "kind": "button", "refersTo": "button-quiet",
+      "description": "Back navigation.",
+      "html": "<button class='ds-quiet'><svg width='18' height='18' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='M19 12H5M11 6l-6 6 6 6'/></svg>Back</button>",
+      "css": ".ds-quiet{display:inline-flex;align-items:center;gap:8px;background:none;color:var(--color-lagoon,#494674);min-height:44px;border:0;border-radius:8px;padding:0 8px;font:600 15px var(--font-sans,'Instrument Sans',sans-serif);cursor:pointer}.ds-quiet:hover{color:var(--color-lagoon-deep,#191829)}.ds-quiet:focus-visible{outline:2px solid currentColor;outline-offset:2px}"
+    },
+    {
+      "name": "Queue filters", "kind": "nav", "refersTo": "nav-active",
+      "description": "Selected queue view on a dark background.",
+      "html": "<nav class='ds-nav'><a href='#open' aria-current='page'>Open</a><a href='#decided'>Decided</a><a href='#all'>All</a></nav>",
+      "css": ".ds-nav{display:flex;flex-wrap:wrap;gap:4px}.ds-nav a{display:inline-flex;align-items:center;min-height:44px;border-radius:9999px;padding:0 20px;color:var(--color-muted,#595e66);text-decoration:none;font:500 14px var(--font-sans,'Instrument Sans',sans-serif)}.ds-nav a:hover{color:var(--color-ink,#1d2024);background:white}.ds-nav a[aria-current]{background:var(--color-ink,#1d2024);color:white}.ds-nav a:focus-visible{outline:2px solid var(--color-lagoon,#494674);outline-offset:2px}"
+    },
+    {
+      "name": "Eligibility", "kind": "chip", "refersTo": "pill-ok",
+      "description": "A state, paired with its glyph.",
+      "html": "<span class='ds-pill'><svg width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2.25' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='M5 12.5l4.5 4.5L19 7.5'/></svg>You qualify</span>",
+      "css": ".ds-pill{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:9999px;background:var(--color-mint-tint,#e2f6f0);color:var(--color-mint-ink,#0b6b55);font:600 13px/1.55 var(--font-sans,'Instrument Sans',sans-serif)}"
+    },
+    {
+      "name": "Record summary", "kind": "card", "refersTo": "summary-panel",
+      "description": "Give students a count and explain what it lets them do.",
+      "html": "<div class='ds-summary'><strong>We found 3 of 4 records for you.</strong>You can apply to 2 of 4 programmes.</div>",
+      "css": ".ds-summary{background:var(--color-lagoon-tint,#e3e4fa);color:var(--color-lagoon,#494674);border-radius:22px;padding:20px;font:400 15px/1.55 var(--font-sans,'Instrument Sans',sans-serif)}.ds-summary strong{display:block;font-size:20px;font-weight:600;letter-spacing:-.02em;color:var(--color-ink,#1d2024);margin-bottom:4px}"
+    },
+    {
+      "name": "Statement", "kind": "input", "refersTo": "input-textarea",
+      "description": "Optional application statement or reviewer note.",
+      "html": "<textarea class='ds-note' rows='3' aria-label='Your statement'></textarea>",
+      "css": ".ds-note{border:1px solid var(--color-line,#dfe1e4);padding:12px 14px;border-radius:12px;resize:vertical;max-width:100%;background:var(--color-mist,#f7f8f8);color:var(--color-ink,#1d2024);font:400 15px/1.55 var(--font-sans,'Instrument Sans',sans-serif)}.ds-note:hover{border-color:var(--color-line-strong,#969ba4)}.ds-note:focus-visible{outline:none;background:white;border-color:var(--color-lagoon,#494674);box-shadow:0 0 0 3px rgb(73 70 116/.15)}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The student handbook",
+    "overview": "Students should be able to spot a scholarship, see which records are ready and understand the next step on a phone. The public page introduces the experience with a large headline and a student preview. Working screens put the facts first.\n\nLavender groups related facts. White rows carry the details. Campus photographs distinguish programmes, while reviewers get a compact table for comparing applications.",
+    "keyCharacteristics": ["A monochrome link mark and ScholarLink wordmark on light backgrounds.", "Charcoal actions and pale lavender summaries.", "A named check and a distinct status glyph for each record.", "English and Khmer layouts with room for wrapping."],
+    "rules": [
+      { "name": "The Verdict Rule", "body": "Pair each state with a word and a glyph. Use the dark state ink on its matching tint.", "section": "colors" },
+      { "name": "The Khmer Room Rule", "body": "Use Kantumruy Pro with normal tracking, 1.75 body leading and at least 13px for small labels. Keep Khmer display text upright and allow 1.5 leading.", "section": "typography" }
+    ],
+    "dos": ["Do check both languages at narrow widths and allow full institution names to wrap.", "Do use visible keyboard focus, 44px targets and reduced motion.", "Do keep programme imagery local and mark sandbox content as fictional."],
+    "donts": ["Don't use status colour alone to communicate a result.", "Don't repeat the same information in badges, banners and headings.", "Don't use the landing display treatment for working screens."]
+  }
+}
