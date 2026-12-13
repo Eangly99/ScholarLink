@@ -22,10 +22,6 @@ export type Coverage = {
 export type IdentityVerification = { id: string; person_id: string; check_type: string; checked_at: string; score: number; incorrect_fields?: string[] };
 export type Household = { household_id: string; member_ids: string[]; status: "ACTIVE" | "CLOSED" };
 export type ServiceDefinition = { id: string; service_name: string; service_type: string; provider_id: string; required_evidence: string[] };
-export type ServiceApplication = {
-  id: string; applicant_id: string; service_id: string; submitted_at: string; related_record_id?: string;
-  status: "DRAFT" | "SUBMITTED" | "UNDER_REVIEW" | "APPROVED" | "REJECTED" | "COMPLETED";
-};
 type List<T> = { items: T[]; total: number };
 
 /** Who is asking and why: every call is written to the audit log, like a CamDX AuditEntry. */

@@ -25,7 +25,7 @@ flowchart LR
 
   subgraph CamDX["CamDX sandbox (sbh-api.tsc.gov.kh)"]
     MOI[MOI<br/>Person, IdentityVerification,<br/>Household]
-    MOEYS[MOEYS<br/>EducationRecord BacII + enrollment,<br/>ServiceDefinition, ServiceApplication]
+    MOEYS[MOEYS<br/>EducationRecord BacII + enrollment,<br/>ServiceDefinition]
     MOP[MOP<br/>IDPoor Coverage]
     MOSVY[MOSVY<br/>Family Package Coverage]
   end
@@ -51,7 +51,7 @@ flowchart LR
 | Integration | Status in the demo | Where |
 |---|---|---|
 | CamDX sandbox REST API (MOI, MOEYS, coverage endpoints) | **Real** calls with a sandbox token, 4.5 s timeout | `lib/camdx.ts` |
-| CamDX published dataset v1.0 | Test fixtures only, pinned by SHA-256. The app never falls back to it | `lib/sandbox.ts`, `lib/sandbox.test.ts` |
+| CamDX published dataset v1.0 | Only the snapshot date and the demo account IDs, pinned by SHA-256. The app never falls back to it | `lib/sandbox.ts` |
 | CamDigiKey sign-in (AuthAssertion) | **Simulated**: account picker in the documented shape. Replace `signInStudent` / `signInOfficer` with an OIDC callback | `app/auth/camdigikey`, `app/actions.ts` |
 | Consent (Consent object: purpose, scope, expiry) | **Implemented locally**. Every lookup about a person checks for unexpired consent | `lib/db.ts` `consents`, `lib/camdx.ts` `exchange()` |
 | Audit (AuditEntry: actor, role, subject, purpose, consent, status) | **Implemented locally**. Every CamDX call and every document view is logged and shown to the student | `lib/db.ts` `audit_log`, `/activity` |
@@ -72,7 +72,7 @@ All run in parallel, then household coverages are fetched for active households 
 
 ## Semantic interoperability
 
-- Field names and enums come straight from the sandbox OpenAPI schemas (`Person`, `EducationRecord`, `Coverage`, `Household`, `ServiceDefinition`, `ServiceApplication`). No local re-modelling. See the types at the top of `lib/camdx.ts`.
+- Field names and enums come straight from the sandbox OpenAPI schemas (`Person`, `EducationRecord`, `Coverage`, `Household`, `ServiceDefinition`). No local re-modelling. See the types at the top of `lib/camdx.ts`.
 - Every check keeps the CamDX **record ID** it relied on, so a reviewer or auditor can trace a decision back to the owner's record.
 - Each check names its **record owner** (MOI, MOEYS, MOP, MOSVY). The source organisation comes from `Coverage.source_owner_id`, not from guesses.
 - Ministry programmes are paired with CamDX `ServiceDefinition` IDs, and are hidden if the definition is not in the registry.
