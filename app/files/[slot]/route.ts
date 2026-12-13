@@ -1,5 +1,5 @@
 import { readFile } from "node:fs/promises";
-import { getUpload, listApplicationsForProvider } from "@/lib/db";
+import { DATA_DIR, getUpload, listApplicationsForProvider } from "@/lib/db";
 import { getSession } from "@/lib/session";
 
 const SLOTS = new Set(["photo", "identity", "bacii", "enrollment", "need"]);
@@ -18,7 +18,7 @@ export async function GET(req: Request, { params }: RouteContext<"/files/[slot]"
 
   const u = getUpload(personId, slot);
   if (!u) return new Response("Not found", { status: 404 });
-  const body = await readFile(`data/uploads/${u.file}`).catch(() => null);
+  const body = await readFile(`${DATA_DIR}/uploads/${u.file}`).catch(() => null);
   if (!body) return new Response("Not found", { status: 404 });
 
   // Only byte-checked PNG/JPEG/WebP/PDF are ever stored; PDFs download instead of opening in our origin.

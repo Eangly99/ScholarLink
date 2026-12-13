@@ -21,6 +21,8 @@ const csp = [
 const nextConfig: NextConfig = {
   devIndicators: false,
   poweredByHeader: false,
+  // logoFor() checks public/logos at runtime; serverless bundles leave public/ out unless traced in.
+  outputFileTracingIncludes: { "/**": ["./public/logos/**"] },
   // Two 5 MB application documents plus multipart overhead. Each file is checked separately.
   experimental: { serverActions: { bodySizeLimit: "11mb" } },
   turbopack: {

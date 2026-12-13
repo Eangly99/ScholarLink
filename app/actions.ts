@@ -6,7 +6,7 @@ import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import { updateTag } from "next/cache";
 import { loadEvidence, loadProgrammes } from "@/lib/camdx";
-import { createApplication, decideApplication, getApplication, logAudit, putUpload, saveConsent } from "@/lib/db";
+import { createApplication, DATA_DIR, decideApplication, getApplication, logAudit, putUpload, saveConsent } from "@/lib/db";
 import { eligibleFor, type CheckKey } from "@/lib/eligibility";
 import { EXT, sniff, type Mime } from "@/lib/sniff";
 import { DEMO_STUDENTS, PROGRAMMES, PROVIDERS } from "@/lib/programmes";
@@ -106,10 +106,10 @@ async function store(personId: string, slot: string, file: FormDataEntryValue | 
   const mime = sniff(buf);
   if (!mime || !allowed.includes(mime)) return false;
   const name = `${randomUUID()}.${EXT[mime]}`;
-  await mkdir("data/uploads", { recursive: true });
-  await writeFile(`data/uploads/${name}`, buf);
+  await mkdir(`${DATA_DIR}/uploads`, { recursive: true });
+  await writeFile(`${DATA_DIR}/uploads/${name}`, buf);
   const old = putUpload({ person_id: personId, slot, file: name, mime, size: buf.length, name: file.name.slice(0, 120) });
-  if (old) await unlink(`data/uploads/${old}`).catch(() => {});
+  if (old) await unlink(`${DATA_DIR}/uploads/${old}`).catch(() => {});
   return true;
 }
 

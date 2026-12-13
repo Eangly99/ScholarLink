@@ -29,11 +29,13 @@ export type Application = {
 // One connection per server process; dev hot-reload would otherwise open a new one per edit.
 const g = globalThis as unknown as { __sldb?: DatabaseSync };
 let ready: DatabaseSync | undefined;
+// Serverless hosts (Netlify) only allow writes under /tmp, so the host sets DATA_DIR.
+export const DATA_DIR = process.env.DATA_DIR ?? "data";
 
 function db() {
   if (ready) return ready;
-  mkdirSync("data", { recursive: true });
-  const d = g.__sldb ?? new DatabaseSync("data/scholarlink.db");
+  mkdirSync(DATA_DIR, { recursive: true });
+  const d = g.__sldb ?? new DatabaseSync(`${DATA_DIR}/scholarlink.db`);
   d.exec(`
     PRAGMA journal_mode = WAL;
     CREATE TABLE IF NOT EXISTS applications (

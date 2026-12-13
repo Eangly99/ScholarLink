@@ -47,3 +47,6 @@ next-env.d.ts
 
 # impeccable working files
 /.impeccable/review/
+
+# Local Netlify folder
+.netlify

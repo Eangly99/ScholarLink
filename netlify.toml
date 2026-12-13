@@ -1,0 +1,7 @@
+[build]
+  command = "npm run build"
+  publish = ".next"
+
+[build.environment]
+  # node:sqlite needs Node 22.13+; functions run on the build's Node version.
+  NODE_VERSION = "24"
