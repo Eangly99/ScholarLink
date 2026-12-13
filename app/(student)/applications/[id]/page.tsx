@@ -17,7 +17,7 @@ export default async function ApplicationPage({ params, searchParams }: PageProp
   const s = await requireStudent();
   const { id } = await params;
   const { sent } = await searchParams;
-  const a = getApplication(id);
+  const a = await getApplication(id);
   if (!a || a.person_id !== s.sub) notFound(); // never reveal whether someone else's id exists
   const { lang, t } = await getT();
   const p = getProgramme(a.service_id);

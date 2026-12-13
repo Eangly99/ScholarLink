@@ -10,7 +10,7 @@ const TTL_SECONDS = 8 * 60 * 60;
 
 export async function getSession() {
   const s = verify((await cookies()).get(SESSION_COOKIE)?.value);
-  if (s?.role === "STUDENT" && s.consentId && !hasConsent(s.consentId, s.sub)) return { ...s, consentId: null };
+  if (s?.role === "STUDENT" && s.consentId && !(await hasConsent(s.consentId, s.sub))) return { ...s, consentId: null };
   return s;
 }
 

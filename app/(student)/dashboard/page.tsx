@@ -16,7 +16,7 @@ export const metadata: Metadata = { title: "Home" };
 export default async function Dashboard() {
   const s = await requireStudent();
   const { lang, t } = await getT();
-  const apps = listApplicationsForPerson(s.sub);
+  const apps = await listApplicationsForPerson(s.sub);
   const [ev, programmes] = await Promise.all([loadEvidence(s.sub, s.consentId, s.sub, "STUDENT"), loadProgrammes(s.sub, "STUDENT")]);
 
   return (

@@ -1,4 +1,4 @@
-import type { ReactNode } from "react";
+import { ViewTransition, type ReactNode } from "react";
 import Link from "next/link";
 import { setLang, signOut } from "@/app/actions";
 import type { Lang, T } from "@/lib/i18n";
@@ -6,6 +6,7 @@ import type { Session } from "@/lib/session";
 import { getSession } from "@/lib/session";
 import { photoUrl } from "@/lib/db";
 import { Chevron, Eye, Globe, Home, List, Logout, User as UserIcon } from "./icons";
+import { LiveRefresh } from "./live-refresh";
 import { Avatar, Crest, Logo } from "./ui";
 
 const MENU_ITEM = "flex min-h-11 w-full items-center gap-3 rounded-xl px-3 text-left text-[15px] font-semibold text-ink transition-colors hover:bg-mist";
@@ -47,6 +48,7 @@ const STUDENT_NAV = [
 export function StudentShell({ t, lang, active, band, children }: { t: T; lang: Lang; active: string; band?: ReactNode; children: ReactNode }) {
   return (
     <div className="pb-[calc(6rem+env(safe-area-inset-bottom))] md:pb-0">
+      <LiveRefresh />
       <header>
         <div className="mx-auto flex max-w-5xl items-center gap-2 px-4 py-4 sm:px-6">
           <Logo href="/dashboard" />
@@ -70,7 +72,7 @@ export function StudentShell({ t, lang, active, band, children }: { t: T; lang: 
         {band && <div className="mx-auto max-w-5xl px-4 pt-4 sm:px-6 sm:pt-7">{band}</div>}
       </header>
       <main id="main" className="mx-auto max-w-5xl px-4 py-6 sm:px-6 sm:py-8">
-        {children}
+        <ViewTransition enter="slide-up" default="none">{children}</ViewTransition>
       </main>
       <Footer t={t} />
       <nav aria-label={t("appName")} className="fixed inset-x-3 bottom-[calc(12px+env(safe-area-inset-bottom))] z-40 mx-auto max-w-sm rounded-full bg-ink p-1.5 shadow-[var(--shadow-lift)] md:hidden">
@@ -97,7 +99,7 @@ export function StudentShell({ t, lang, active, band, children }: { t: T; lang: 
 async function AccountMenu({ t, lang }: { t: T; lang: Lang }) {
   const s = await getSession();
   if (!s) return null;
-  const photo = photoUrl(s.sub);
+  const photo = await photoUrl(s.sub);
   const [name, other] = lang === "km" ? [s.nameKm, s.name] : [s.name, s.nameKm];
   return (
     <>
@@ -135,6 +137,7 @@ export function OfficerShell({ t, lang, s, children }: { t: T; lang: Lang; s: Se
   const org = lang === "km" ? s.nameKm : s.name;
   return (
     <>
+      <LiveRefresh />
       <header className="border-b border-line bg-white">
         <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-y-3 px-4 py-4 sm:px-6">
           <Logo href="/review" />
@@ -147,7 +150,9 @@ export function OfficerShell({ t, lang, s, children }: { t: T; lang: Lang; s: Se
           </div>
         </div>
       </header>
-      <main id="main" className="mx-auto max-w-6xl px-4 py-7 sm:px-6 lg:py-12">{children}</main>
+      <main id="main" className="mx-auto max-w-6xl px-4 py-7 sm:px-6 lg:py-12">
+        <ViewTransition enter="slide-up" default="none">{children}</ViewTransition>
+      </main>
       <Footer t={t} wide />
     </>
   );

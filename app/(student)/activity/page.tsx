@@ -21,7 +21,7 @@ export default async function ActivityPage() {
   const { lang, t } = await getT();
   // One page view fans out into several CamDX calls; show them as one entry per actor, purpose and minute.
   const rows = Object.values(
-    Object.groupBy(listAuditForPerson(s.sub, 200), (r) => [r.actor_id, r.purpose, r.consent_id, r.at.slice(0, 16)].join("|")),
+    Object.groupBy(await listAuditForPerson(s.sub, 200), (r) => [r.actor_id, r.purpose, r.consent_id, r.at.slice(0, 16)].join("|")),
   )
     .map((g) => ({ ...g![0], requests: g!, sources: [...new Set(g!.map(r => owner(r.path)))], failed: g!.some(r => r.status_code < 200 || r.status_code >= 300) }))
     .slice(0, 30);

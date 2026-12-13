@@ -20,10 +20,10 @@ export const metadata: Metadata = { title: "Review" };
 export default async function ReviewPage({ params }: PageProps<"/review/[id]">) {
   const s = await requireOfficer();
   const { id } = await params;
-  const a0 = getApplication(id);
+  const a0 = await getApplication(id);
   if (!a0 || a0.provider_id !== s.sub) notFound();
-  markUnderReview(id, s.sub); // opening it is what moves it to "under review" for the student
-  const a = getApplication(id)!;
+  await markUnderReview(id, s.sub); // opening it is what moves it to "under review" for the student
+  const a = (await getApplication(id))!;
   const { lang, t } = await getT();
   const p = getProgramme(a.service_id);
   const open = a.status === "SUBMITTED" || a.status === "UNDER_REVIEW";
@@ -37,7 +37,7 @@ export default async function ReviewPage({ params }: PageProps<"/review/[id]">) 
       </Link>
       <div className="mt-2 flex flex-wrap items-start justify-between gap-4">
         <div className="flex items-center gap-4">
-          <Avatar photo={photoUrl(a.person_id, true)} name={a.person_name} size={64} />
+          <Avatar photo={await photoUrl(a.person_id, true)} name={a.person_name} size={64} />
           <div>
           <h1 className="text-[28px] leading-[1.15] font-semibold tracking-[-0.03em] sm:text-4xl">{name}</h1>
           <p className="mt-1 text-muted">
@@ -118,7 +118,7 @@ async function LiveEvidence({ a, reviewer, t, lang }: { a: Application; reviewer
   const ev = await loadEvidence(a.person_id, a.consent_id, reviewer, "OFFICER").catch(() => null);
   const req = getProgramme(a.service_id)?.requires ?? [];
   const checks = ev?.checks ?? a.checks; // fall back to the snapshot taken at submission if CamDX is down
-  const proofs = new Set(listUploads(a.person_id).map((u) => u.slot));
+  const proofs = new Set((await listUploads(a.person_id)).map((u) => u.slot));
   return (
     <>
     {!ev && <p role="status" className="mb-3 rounded-xl bg-amber-tint p-3 text-sm text-amber-ink">{t("submittedEvidence")}</p>}

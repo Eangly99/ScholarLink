@@ -1,14 +1,13 @@
 "use server";
 
 import { randomUUID } from "node:crypto";
-import { mkdir, unlink, writeFile } from "node:fs/promises";
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import { updateTag } from "next/cache";
 import { loadEvidence, loadProgrammes } from "@/lib/camdx";
-import { createApplication, DATA_DIR, decideApplication, getApplication, logAudit, putUpload, saveConsent } from "@/lib/db";
+import { createApplication, decideApplication, getApplication, logAudit, putUpload, saveConsent } from "@/lib/db";
 import { eligibleFor, type CheckKey } from "@/lib/eligibility";
-import { EXT, sniff, type Mime } from "@/lib/sniff";
+import { sniff, type Mime } from "@/lib/sniff";
 import { DEMO_STUDENTS, PROGRAMMES, PROVIDERS } from "@/lib/programmes";
 import { readDocuments } from "@/lib/documents";
 import { clearSession, getSession, requireOfficer, requireStudent, setSession } from "@/lib/session";
@@ -43,7 +42,7 @@ export async function grantConsent(form: FormData) {
   if (!s || s.role !== "STUDENT") redirect("/auth/camdigikey");
   if (s.consentId) redirect("/dashboard");
   const consentId = `CONSENT-${randomUUID()}`;
-  saveConsent(consentId, s.sub, s.exp);
+  await saveConsent(consentId, s.sub, s.exp);
   await setSession({ ...s, consentId }, s.exp);
   const choice = PROGRAMMES.find(p => p.id === str(form, "programme"));
   redirect(choice ? `/apply/${choice.id}` : "/dashboard");
@@ -72,7 +71,7 @@ export async function submitApplication(form: FormData) {
 
   const documents = await readDocuments(form, programme.documents);
   if (!documents) redirect(`/apply/${programme.id}?err=documents#documents`);
-  const { id, existed } = createApplication({
+  const { id, existed } = await createApplication({
     personId: s.sub, personName: s.name, personNameKm: s.nameKm,
     serviceId, providerId: programme.providerId,
     score: ev.score, checks: ev.checks, documents, motivation, consentId: s.consentId,
@@ -85,10 +84,10 @@ export async function decide(form: FormData) {
   const id = str(form, "id");
   const decision = str(form, "decision");
   const note = str(form, "note").slice(0, 500);
-  const app = getApplication(id);
+  const app = await getApplication(id);
   // Reviewers only decide their own institution's applications.
   if (!app || app.provider_id !== s.sub || (decision !== "APPROVED" && decision !== "REJECTED")) redirect("/review");
-  decideApplication(id, s.sub, decision, note);
+  await decideApplication(id, s.sub, decision, note);
   redirect(`/review/${id}`);
 }
 
@@ -99,17 +98,13 @@ const PROOF_MAX = 5 * 1024 * 1024;
 const IMAGES: Mime[] = ["image/png", "image/jpeg", "image/webp"];
 const SLOTS: CheckKey[] = ["identity", "bacii", "enrollment", "need"];
 
-/** Validates by size and by the file's own bytes, then stores it under data/uploads with a random name. */
+/** Validates by size and by the file's own bytes, then stores it in the database. */
 async function store(personId: string, slot: string, file: FormDataEntryValue | null, max: number, allowed: Mime[]) {
   if (!(file instanceof File) || file.size === 0 || file.size > max) return false;
   const buf = new Uint8Array(await file.arrayBuffer());
   const mime = sniff(buf);
   if (!mime || !allowed.includes(mime)) return false;
-  const name = `${randomUUID()}.${EXT[mime]}`;
-  await mkdir(`${DATA_DIR}/uploads`, { recursive: true });
-  await writeFile(`${DATA_DIR}/uploads/${name}`, buf);
-  const old = putUpload({ person_id: personId, slot, file: name, mime, size: buf.length, name: file.name.slice(0, 120) });
-  if (old) await unlink(`${DATA_DIR}/uploads/${old}`).catch(() => {});
+  await putUpload({ person_id: personId, slot, mime, size: buf.length, name: file.name.slice(0, 120) }, buf);
   return true;
 }
 
@@ -124,7 +119,7 @@ export async function uploadProof(form: FormData) {
   const slot = str(form, "slot") as CheckKey;
   if (!SLOTS.includes(slot)) redirect("/profile");
   const ok = await store(s.sub, slot, form.get("file"), PROOF_MAX, [...IMAGES, "application/pdf"]);
-  if (ok) logAudit({ actorId: s.sub, role: "STUDENT", subjectId: s.sub, path: `proof:${slot}`, purpose: "PROOF_UPLOAD", consentId: s.consentId, status: 201 });
+  if (ok) await logAudit({ actorId: s.sub, role: "STUDENT", subjectId: s.sub, path: `proof:${slot}`, purpose: "PROOF_UPLOAD", consentId: s.consentId, status: 201 });
   redirect(ok ? `/profile?done=proof#${slot}` : `/profile?err=proof#${slot}`);
 }
 

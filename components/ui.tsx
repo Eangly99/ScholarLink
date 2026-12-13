@@ -156,7 +156,7 @@ const STATUS = {
 export function StatusPill({ status, t }: { status: AppStatus; t: T }) {
   const s = STATUS[status];
   return (
-    <span className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[13px] font-semibold whitespace-nowrap ${s.cls}`}>
+    <span key={status} className={`animate-arrive inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[13px] font-semibold whitespace-nowrap ${s.cls}`}>
       <s.Icon width={14} height={14} strokeWidth={2.25} />
       {t(`status_${status}`)}
     </span>

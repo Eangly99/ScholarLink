@@ -14,7 +14,7 @@ export const metadata: Metadata = { title: "Applications" };
 export default async function ApplicationsPage() {
   const s = await requireStudent();
   const { lang, t } = await getT();
-  const apps = listApplicationsForPerson(s.sub);
+  const apps = await listApplicationsForPerson(s.sub);
   return (
     <StudentShell
       t={t}

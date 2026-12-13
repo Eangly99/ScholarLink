@@ -6,12 +6,14 @@ A student signs in with CamDigiKey and grants consent. ScholarLink then pulls th
 
 ## Run it
 
-Needs Node 24 or newer (uses the built-in `node:sqlite`).
+Needs Node 22 or newer. Data lives in [Netlify Database](https://docs.netlify.com/build/data-and-storage/netlify-database/) (Postgres); the schema is in `netlify/database/migrations/`.
 
 ```powershell
 copy .env.example .env.local   # then fill in CAMDX_TOKEN and SESSION_SECRET (required)
 npm install
-npm run dev                    # http://localhost:3000
+npx netlify-cli link           # once: pick the ScholarLink site
+npx netlify-cli database migrations apply
+npx netlify-cli dev            # http://localhost:8888, starts a local database
 npm test                       # sandbox joins, eligibility, files, search and session tests
 ```
 
@@ -31,7 +33,7 @@ The [hackathon](https://hackathon.camdx.gov.kh/) provides a [read-only API](http
 2. **Consent.** Allow creates a local consent ID bound to the selected person and the session's expiry. Declining returns home. Old sessions without a saved grant need to consent again.
 3. **Exchange.** The server looks up the person and follows `education-records`, `identity-verifications`, `households` and `coverages` under `/moi/open-api/v1/people/{id}`. It follows active household membership to household coverage. Expand **How your records were checked** to inspect owners and evidence IDs.
 4. **Match.** An MOI verification, BacII grade, current enrollment and active IDPoor or Family Package support contribute to the advisory score. The reference date is the dataset's release date. A simulated login may satisfy a demo sign-in requirement but earns no verification points. Revoked identity blocks the application.
-5. **Apply.** Two local award examples require matching MOEYS scholarship definitions and education evidence. Six additional university offers are local examples. The server checks eligibility and files again and saves the submission, evidence and required documents together in SQLite.
+5. **Apply.** Two local award examples require matching MOEYS scholarship definitions and education evidence. Six additional university offers are local examples. The server checks eligibility and files again and saves the submission, evidence and required documents together in one Postgres transaction.
 6. **Review.** The provider's queue receives the application. Opening it marks it under review. Rechecks require the original grant; the reviewer sees a labelled saved copy of the results when a refresh is unavailable. The local decision and note appear in the student's timeline.
 7. **Trace.** **Applications** separates local submissions from historical sandbox records joined to the four MOEYS scholarship definitions. **Data log → View requests** shows access purpose, actor, consent reference, request paths and result codes. API responses may be cached for an hour; **My profile → Check again** invalidates the student's cached records.
 
@@ -70,7 +72,7 @@ The other demo students show the remaining outcomes: SENG Vanna passed BacII (me
 | Local bilingual search, ranking, straight-line distance | `components/explorer.tsx`, `lib/discovery.ts` |
 | Application attachment validation and access | `lib/documents.ts`, `app/files/application/[id]/[slot]/route.ts` |
 | Signed session cookie (HMAC-SHA256) | `lib/token.ts`, `lib/session.ts` |
-| Applications and audit log (SQLite, `data/`) | `lib/db.ts` |
+| Applications, uploads and audit log (Netlify Database) | `lib/db.ts` |
 | Server actions (sign-in, consent, apply, decide) | `app/actions.ts` |
 | Route guard (fast path; pages re-check) | `proxy.ts` |
 | Khmer / English copy | `lib/i18n.ts` |
@@ -98,11 +100,11 @@ The other demo students show the remaining outcomes: SENG Vanna passed BacII (me
 For new institutions, use `public/logos/<provider id>.(svg|png|webp|jpg)` with the ID from `lib/programmes.ts`. Missing assets fall back to initials.
 
 ## Profile photos and proof uploads
-Students add a photo and, for a record the ministries don't have, upload proof (photo or PDF) from **My profile** (avatar menu, top right). Files are checked by their bytes (PNG, JPEG, WebP, PDF only; 2 MB photos, 5 MB proofs), stored under `data/uploads/` with random names (gitignored with `data/`), and served from `/files/<slot>` only to the student and to reviewers at an institution they applied to.
+Students add a photo and, for a record the ministries don't have, upload proof (photo or PDF) from **My profile** (avatar menu, top right). Files are checked by their bytes (PNG, JPEG, WebP, PDF only; 2 MB photos, 5 MB proofs), stored in the database, and served from `/files/<slot>` only to the student and to reviewers at an institution they applied to.
 
 ## Application documents
 
-`Programme.documents` lists the required slots. An empty list means no extra upload. The demo supports up to two files of 5 MB each (PDF, PNG, JPEG or WebP). The server checks the file signatures and the exact required slots. SQLite commits the application and its attachments together. Only the applicant with consent or the receiving provider can download that application's files. Uploads and downloads appear in the student's Data log.
+`Programme.documents` lists the required slots. An empty list means no extra upload. The demo supports up to two files of 5 MB each (PDF, PNG, JPEG or WebP). The server checks the file signatures and the exact required slots. One transaction commits the application and its attachments together. Only the applicant with consent or the receiving provider can download that application's files. Uploads and downloads appear in the student's Data log.
 
 ## Submission documents
 

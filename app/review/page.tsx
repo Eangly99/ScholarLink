@@ -19,7 +19,7 @@ export default async function QueuePage({ searchParams }: PageProps<"/review">) 
   const { lang, t } = await getT();
   const q = (await searchParams).f;
   const f = FILTERS.find((x) => x === q) ?? "open";
-  const all = listApplicationsForProvider(s.sub);
+  const all = await listApplicationsForProvider(s.sub);
   const open = all.filter(isOpen).length;
   const rows = all.filter((a) => (f === "all" ? true : f === "open" ? isOpen(a) : !isOpen(a)));
   const label = { open: t("filterOpen"), decided: t("filterDecided"), all: t("filterAll") };

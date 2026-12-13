@@ -5,7 +5,7 @@ import { Arrow } from "@/components/icons";
 import { Crest, Logo } from "@/components/ui";
 import { getT } from "@/lib/i18n";
 import { DEMO_STUDENTS, PROGRAMMES, PROVIDERS } from "@/lib/programmes";
-import { listApplicationsForProvider } from "@/lib/db";
+import { listProvidersWithApplications } from "@/lib/db";
 
 export const metadata: Metadata = { title: "CamDigiKey" };
 
@@ -15,6 +15,7 @@ export default async function CamDigiKeyPage({ searchParams }: PageProps<"/auth/
   const { lang, t } = await getT();
   const { programme } = await searchParams;
   const choice = PROGRAMMES.find(p => p.id === programme);
+  const withApps = await listProvidersWithApplications();
 
   return (
     <div className="flex min-h-dvh flex-col">
@@ -67,7 +68,7 @@ export default async function CamDigiKeyPage({ searchParams }: PageProps<"/auth/
           <section aria-labelledby="reviewers">
             <h2 id="reviewers" className="mb-3 text-xl font-semibold tracking-[-0.02em]">{t("cdkReviewers")}</h2>
             <ul className="divide-y divide-line overflow-hidden rounded-2xl border border-line bg-white">
-              {Object.entries(PROVIDERS).filter(([id]) => PROGRAMMES.some(p => p.providerId === id) || listApplicationsForProvider(id).length > 0).map(([id, name]) => (
+              {Object.entries(PROVIDERS).filter(([id]) => PROGRAMMES.some(p => p.providerId === id) || withApps.has(id)).map(([id, name]) => (
                 <li key={id}>
                   <form action={signInOfficer}>
                     <input type="hidden" name="orgId" value={id} />

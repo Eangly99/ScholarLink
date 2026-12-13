@@ -3,8 +3,8 @@ import type { T } from "@/lib/i18n";
 import { Paperclip } from "./icons";
 import { card } from "./ui";
 
-export function SubmittedDocuments({ id, t, reviewer = false }: { id: string; t: T; reviewer?: boolean }) {
-  const documents = listDocuments(id);
+export async function SubmittedDocuments({ id, t, reviewer = false }: { id: string; t: T; reviewer?: boolean }) {
+  const documents = await listDocuments(id);
   if (!documents.length) return null;
   return (
     <section className="mt-6" aria-labelledby="submitted-files">

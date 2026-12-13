@@ -21,7 +21,7 @@ export default async function InstitutionPage({ params }: PageProps<"/institutio
   const { lang, t } = await getT();
   const [ev, all] = await Promise.all([loadEvidence(s.sub, s.consentId, s.sub, "STUDENT"), loadProgrammes(s.sub, "STUDENT")]);
   const programmes = all.filter((x) => x.providerId === id);
-  const apps = listApplicationsForPerson(s.sub);
+  const apps = await listApplicationsForPerson(s.sub);
 
   return (
     <StudentShell t={t} lang={lang} active="/dashboard">

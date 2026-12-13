@@ -27,7 +27,7 @@ export default async function ApplyPage({ params, searchParams }: PageProps<"/ap
   if (!p) notFound();
 
   const provider = PROVIDERS[p.providerId][lang];
-  const existing = listApplicationsForPerson(s.sub).find((a) => a.service_id === p.id);
+  const existing = (await listApplicationsForPerson(s.sub)).find((a) => a.service_id === p.id);
   const ok = eligibleFor(ev.checks, p.requires, p.minGrade);
   const missing = p.requires.filter((k) => !meets(ev.checks.find((c) => c.key === k), p.minGrade));
   // Required checks first, the rest after: the order the reviewer reads them in.

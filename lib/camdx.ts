@@ -41,7 +41,7 @@ const BASE = process.env.CAMDX_BASE_URL ?? "https://sbh-api.tsc.gov.kh";
 const id = (s: string) => encodeURIComponent(s);
 // Live CamDX only: a failed call throws, and the page shows its error state.
 async function exchange<T>(ctx: Ctx, read: () => Promise<T>) {
-  if (ctx.subjectId && (!ctx.consentId || !hasConsent(ctx.consentId, ctx.subjectId))) throw new Error("Consent expired");
+  if (ctx.subjectId && (!ctx.consentId || !(await hasConsent(ctx.consentId, ctx.subjectId)))) throw new Error("Consent expired");
   return { data: await read(), origin: "api" as const };
 }
 
@@ -64,7 +64,7 @@ async function get<T>(path: string, ctx: Ctx): Promise<T> {
     if (!status || error instanceof SyntaxError) status = 502;
     throw new CamdxError(status);
   } finally {
-    logAudit({ actorId: ctx.actorId, role: ctx.role, subjectId: ctx.subjectId ?? null, path, purpose: ctx.purpose, consentId: ctx.consentId ?? null, status });
+    await logAudit({ actorId: ctx.actorId, role: ctx.role, subjectId: ctx.subjectId ?? null, path, purpose: ctx.purpose, consentId: ctx.consentId ?? null, status });
   }
 }
 

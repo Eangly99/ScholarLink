@@ -20,7 +20,7 @@ export default async function ProfilePage({ searchParams }: PageProps<"/profile"
   const { lang, t } = await getT();
   const q = await searchParams;
   const notice = NOTICES.find((k) => k === `done_${q.done}` || k === `err_${q.err}`);
-  const photo = photoUrl(s.sub);
+  const photo = await photoUrl(s.sub);
   const [name, other] = lang === "km" ? [s.nameKm, s.name] : [s.name, s.nameKm];
 
   return (
@@ -82,7 +82,7 @@ export default async function ProfilePage({ searchParams }: PageProps<"/profile"
 
 async function Records({ s, t, lang }: { s: S; t: T; lang: Lang }) {
   const ev = await loadEvidence(s.sub, s.consentId, s.sub, "STUDENT");
-  const proofs = new Map(listUploads(s.sub).map((u) => [u.slot, u]));
+  const proofs = new Map((await listUploads(s.sub)).map((u) => [u.slot, u]));
   return (
     <Ledger
       checks={ev.checks}
