@@ -68,7 +68,6 @@ All run in parallel, then household coverages are fetched for active households 
 | `GET …/people/{id}/education-records` | MOEYS | BacII pass/fail and grade, current enrollment |
 | `GET …/people/{id}/households` | MOI | Active household membership |
 | `GET …/people/{id}/coverages` and `GET …/households/{hid}/coverages` | MOP (IDPoor), MOSVY (Family Package) | Financial need |
-| `GET …/people/{id}/service-applications` | MOEYS | Past scholarship history (read-only) |
 | `GET /moeys/open-api/v1/service-definitions?service_type=SCHOLARSHIP` | MOEYS | Only list ministry programmes that really exist in CamDX |
 
 ## Semantic interoperability

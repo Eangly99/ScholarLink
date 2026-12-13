@@ -35,7 +35,7 @@ The [hackathon](https://hackathon.camdx.gov.kh/) provides a [read-only API](http
 4. **Match.** An MOI verification, BacII grade, current enrollment and active IDPoor or Family Package support contribute to the advisory score. The reference date is the dataset's release date. A simulated login may satisfy a demo sign-in requirement but earns no verification points. Revoked identity blocks the application.
 5. **Apply.** Two local award examples require matching MOEYS scholarship definitions and education evidence. Six additional university offers are local examples. The server checks eligibility and files again and saves the submission, evidence and required documents together in one Postgres transaction.
 6. **Review.** The provider's queue receives the application. Opening it marks it under review. Rechecks require the original grant; the reviewer sees a labelled saved copy of the results when a refresh is unavailable. The local decision and note appear in the student's timeline.
-7. **Trace.** **Applications** separates local submissions from historical sandbox records joined to the four MOEYS scholarship definitions. **Data log → View requests** shows access purpose, actor, consent reference, request paths and result codes. API responses may be cached for an hour; **My profile → Check again** invalidates the student's cached records.
+7. **Trace.** **Applications** lists what the student sent through ScholarLink. **Data log → View requests** shows access purpose, actor, consent reference, request paths and result codes. API responses may be cached for an hour; **My profile → Check again** invalidates the student's cached records.
 
 ### Live CamDX API
 

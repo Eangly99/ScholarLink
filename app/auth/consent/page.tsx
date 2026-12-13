@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 import { declineConsent, grantConsent } from "@/app/actions";
-import { Cap, Home, Id, List, Shield } from "@/components/icons";
+import { Cap, Home, Id, Shield } from "@/components/icons";
 import { LangToggle } from "@/components/shell";
 import { btn, Logo } from "@/components/ui";
 import { getT } from "@/lib/i18n";
@@ -22,7 +22,6 @@ export default async function ConsentPage({ searchParams }: PageProps<"/auth/con
     { Icon: Id, text: t("consentF1") },
     { Icon: Cap, text: t("consentF2") },
     { Icon: Home, text: t("consentF3") },
-    { Icon: List, text: t("consentHistory") },
   ];
 
   return (

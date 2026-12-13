@@ -2,12 +2,12 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { submitApplication } from "@/app/actions";
-import { Back } from "@/components/icons";
+import { Arrow, Back, Check } from "@/components/icons";
 import { DocumentField } from "@/components/file-button";
 import { CampusLine, DocumentList } from "@/components/programmes";
 import { StudentShell } from "@/components/shell";
 import { Submit } from "@/components/submit";
-import { btn, Crest, Ledger, Pill, SectionHead } from "@/components/ui";
+import { btn, Crest, Ledger, SectionHead } from "@/components/ui";
 import { loadEvidence, loadProgrammes } from "@/lib/camdx";
 import { listApplicationsForPerson } from "@/lib/db";
 import { eligibleFor, meets } from "@/lib/eligibility";
@@ -95,40 +95,64 @@ export default async function ApplyPage({ params, searchParams }: PageProps<"/ap
             <Link href={`/applications/${existing.id}`} className={btn.primary}>{t("applyOpen")}</Link>
           </div>
         ) : ok ? (
-          <form action={submitApplication} className="rounded-[var(--radius-card)] border border-line bg-white p-5 shadow-[var(--shadow-card)] sm:p-7">
-            <input type="hidden" name="serviceId" value={p.id} />
-            {p.documents.length > 0 && (
-              <fieldset id="documents" className="mb-6 min-w-0 border-b border-line">
-                <legend className="text-xl font-semibold">{t("documents")}</legend>
-                <p id="formats" className="mt-1 text-sm text-muted">{t("docFormats")}</p>
-                {err === "documents" && <p role="alert" className="mt-3 rounded-xl bg-coral-tint p-3 text-coral-ink">{t("docError")}</p>}
-                <div className="mt-2 divide-y divide-line">
-                  {p.documents.map(slot => (
-                    <DocumentField key={slot} slot={slot} title={t(`doc_${slot}`)} hint={t(`hint_${slot}`)}
-                      choose={t("chooseFile")} replace={t("changeFile")} error={t("docError")} />
-                  ))}
+          <section aria-labelledby="apply-form">
+            <SectionHead id="apply-form" title={t("applyFormTitle")} />
+            <form action={submitApplication} className="overflow-hidden rounded-[var(--radius-card)] border border-line bg-white shadow-[var(--shadow-card)]">
+              <input type="hidden" name="serviceId" value={p.id} />
+              <div className="flex items-start gap-3 bg-mint-tint px-5 py-4 sm:px-7 sm:py-5">
+                <span aria-hidden className="grid size-9 shrink-0 place-items-center rounded-full bg-mint-ink text-white">
+                  <Check width={18} height={18} strokeWidth={2.25} />
+                </span>
+                <div className="pt-0.5">
+                  <p className="font-semibold text-mint-ink">{t("applyReady")}</p>
+                  <p className="mt-0.5 text-[15px] text-ink">{t(p.documents.length ? "applyReadyDocs" : "applyReadyNoDocs")}</p>
                 </div>
-              </fieldset>
-            )}
-            <label htmlFor="motivation" className="block text-base font-bold">{t("applyMotivation")}</label>
-            <p id="motivation-hint" className="mt-0.5 text-sm text-muted">{t("applyMotivationHint")}</p>
-            <textarea
-              id="motivation"
-              name="motivation"
-              rows={4}
-              maxLength={1000}
-              aria-describedby="motivation-hint"
-              className="mt-3 block w-full resize-y rounded-xl border border-line bg-mist/50 px-3.5 py-3 text-[15px] transition-colors outline-none placeholder:text-muted hover:border-line-strong focus:border-lagoon focus:bg-white focus:ring-3 focus:ring-lagoon/15"
-            />
-            <label className="mt-5 flex cursor-pointer gap-3 text-[15px]">
-              <input type="checkbox" name="agree" required className="mt-1 size-5 shrink-0 accent-lagoon" />
-              <span>{t(p.documents.length ? "docConsent" : "applyConsent", { provider })}</span>
-            </label>
-            <div className="mt-6 flex flex-wrap items-center justify-between gap-4">
-              <Pill ok>{t(ev.checks.some(c => c.state === "demo") ? "stateLabel_demo" : "requirementsMet")}</Pill>
-              <Submit pending={t("applySending")} className={`${btn.primary} sm:px-8`}>{t("applySubmit")}</Submit>
-            </div>
-          </form>
+              </div>
+
+              <div className="space-y-7 p-5 sm:p-7">
+                {p.documents.length > 0 && (
+                  <fieldset id="documents" className="min-w-0">
+                    <legend className="text-[17px] font-semibold">{t("documents")}</legend>
+                    <p id="formats" className="mt-0.5 text-sm text-muted">{t("docFormats")}</p>
+                    {err === "documents" && <p role="alert" className="mt-3 rounded-xl bg-coral-tint p-3 text-coral-ink">{t("docError")}</p>}
+                    <div className="mt-4 space-y-3">
+                      {p.documents.map(slot => (
+                        <DocumentField key={slot} slot={slot} title={t(`doc_${slot}`)} hint={t(`hint_${slot}`)}
+                          choose={t("chooseFile")} replace={t("changeFile")} error={t("docError")} />
+                      ))}
+                    </div>
+                  </fieldset>
+                )}
+
+                <div>
+                  <label htmlFor="motivation" className="block text-[17px] font-semibold">{t("applyMotivation")}</label>
+                  <p id="motivation-hint" className="mt-0.5 text-sm text-muted">{t("applyMotivationHint")}</p>
+                  <textarea
+                    id="motivation"
+                    name="motivation"
+                    rows={4}
+                    maxLength={1000}
+                    aria-describedby="motivation-hint"
+                    placeholder={t("applyMotivationPlaceholder")}
+                    className="mt-3 block w-full resize-y rounded-xl border border-line bg-mist/50 px-3.5 py-3 text-[15px] transition-colors outline-none placeholder:text-muted hover:border-line-strong focus:border-lagoon focus:bg-white focus:ring-3 focus:ring-lagoon/15"
+                  />
+                </div>
+
+                <label className="flex cursor-pointer gap-3 rounded-xl bg-lagoon-tint/50 p-4 text-[15px] transition-colors hover:bg-lagoon-tint has-[:checked]:bg-lagoon-tint">
+                  <input type="checkbox" name="agree" required className="mt-1 size-5 shrink-0 accent-lagoon" />
+                  <span>{t(p.documents.length ? "docConsent" : "applyConsent", { provider })}</span>
+                </label>
+
+                <div className="flex flex-col-reverse gap-3 sm:flex-row sm:items-center sm:justify-between">
+                  <p className="text-sm text-muted">{t("applyAfter")}</p>
+                  <Submit pending={t("applySending")} className={`${btn.primary} w-full sm:w-auto sm:px-8`}>
+                    {t("applySubmit")}
+                    <Arrow width={18} height={18} />
+                  </Submit>
+                </div>
+              </div>
+            </form>
+          </section>
         ) : (
           <div role="status" className="rounded-[var(--radius-card)] border border-amber/40 bg-amber-tint/60 p-5 sm:p-6">
             <h2 className="font-bold text-amber-ink">{t("applyBlocked")}</h2>

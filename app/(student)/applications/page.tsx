@@ -2,10 +2,9 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ApplicationRow } from "@/components/programmes";
 import { StudentShell } from "@/components/shell";
-import { btn, card, SourceLabel } from "@/components/ui";
-import { loadHistory } from "@/lib/camdx";
+import { btn } from "@/components/ui";
 import { listApplicationsForPerson } from "@/lib/db";
-import { formatDate, getT, type T, type Lang } from "@/lib/i18n";
+import { getT } from "@/lib/i18n";
 import { getProgramme } from "@/lib/programmes";
 import { requireStudent } from "@/lib/session";
 
@@ -32,34 +31,7 @@ export default async function ApplicationsPage() {
           <Link href="/dashboard#programmes" className={`${btn.primary} mt-5`}>{t("browse")}</Link>
         </div>
       )}
-      <section aria-labelledby="history" className="mt-10">
-        <h2 id="history" className="text-xl font-semibold tracking-[-0.02em]">{t("historyTitle")}</h2>
-        <p className="mt-1 mb-4 max-w-[64ch] text-[15px] text-muted">{t("historyBody")}</p>
-        <History personId={s.sub} consentId={s.consentId} t={t} lang={lang} />
-      </section>
     </StudentShell>
   );
 }
 
-async function History({ personId, consentId, t, lang }: { personId: string; consentId: string; t: T; lang: Lang }) {
-  const history = await loadHistory(personId, consentId).catch(() => null);
-  if (!history) return <p role="status" className="text-amber-ink">{t("historyUnavailable")}</p>;
-  if (!history.entries.length) return <p className="text-muted">{t("historyEmpty")}</p>;
-  return (
-    <>
-      <SourceLabel lang={lang} t={t} />
-      <ul className={`mt-2 divide-y divide-line ${card}`}>
-        {history.entries.map(entry => (
-          <li key={entry.id} className="flex flex-wrap items-center justify-between gap-3 p-5">
-            <div>
-              <p className="font-semibold" lang="en">{entry.name}</p>
-              <p className="mt-1 text-sm text-muted">{formatDate(entry.submitted_at, lang)} · {entry.id}</p>
-              <p className="mt-1 text-[13px] text-muted">{entry.service_id}{entry.related_record_id && ` · ${entry.related_record_id}`}</p>
-            </div>
-            <span className="rounded-full bg-mist px-3 py-1 text-sm font-medium">{t(`status_${entry.status}`)}</span>
-          </li>
-        ))}
-      </ul>
-    </>
-  );
-}

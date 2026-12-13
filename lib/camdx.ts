@@ -117,17 +117,3 @@ export const loadProgrammes = cache(async (actorId: string, role: Role) => {
     d.id === p.id && d.provider_id === p.providerId && d.required_evidence.includes("EducationRecord") &&
     p.requires.some(key => key === "bacii" || key === "enrollment")));
 });
-
-/** Read-only MOEYS history is separate from the application's local review queue. */
-export async function loadHistory(personId: string, consentId: string) {
-  const ctx = { actorId: personId, role: "STUDENT" as const, purpose: "SCHOLARSHIP_HISTORY", consentId, subjectId: personId };
-  const [{ data, origin }, { definitions }] = await Promise.all([
-    exchange(ctx, () => list<ServiceApplication>(`/moi/open-api/v1/people/${id(personId)}/service-applications?limit=100`, ctx)),
-    getScholarships(personId, "STUDENT"),
-  ]);
-  const entries = data.flatMap(a => {
-    const service = definitions.find(d => d.id === a.service_id);
-    return a.applicant_id === personId && service ? [{ ...a, name: service.service_name }] : [];
-  }).sort((a, b) => b.submitted_at.localeCompare(a.submitted_at));
-  return { entries, origin };
-}
